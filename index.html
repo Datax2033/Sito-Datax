@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Bento & Side Drawer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+
+</head>
+<body>
+
+    <!-- LINGUETTA LATERALE (Puoi rimuovere l'SVG se vuoi usare solo il CSS per una linguetta rettangolare) -->
+    <button class="drawer-trigger" id="drawerTrigger" aria-label="Apri menu" aria-expanded="false">
+        <svg class="trigger-curve-bg" viewBox="0 0 44 180" preserveAspectRatio="none">
+            <path d="M44,0 C44,45 0,60 0,90 C0,120 44,135 44,180 Z" />
+        </svg>
+        <svg class="trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+    </button>
+
+    <!-- MENU A TENDINA ORIZZONTALE FULL-SCREEN -->
+    <aside class="drawer-overlay" id="drawerOverlay" aria-hidden="true">
+        <div class="drawer-header">
+            <span class="drawer-brand">Menu</span>
+
+            <!-- PULSANTE TEMA CHIARO / SCURO -->
+            <button class="theme-toggle" id="themeToggle" type="button">
+                <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+                <span id="themeText">Tema Chiaro</span>
+            </button>
+        </div>
+
+        <nav>
+            <ul class="drawer-nav">
+                <li><a href="#home" class="nav-link"><span class="num">01</span> Home</a></li>
+
+                <!-- VOCE CON SOTTO-MENU -->
+                <li class="has-submenu">
+                    <button type="button" class="submenu-toggle" id="projectsToggle" aria-expanded="false">
+                        <span class="toggle-label"><span class="num">02</span> Progetti</span>
+                        <svg class="submenu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+                    <ul class="drawer-submenu" id="projectsSubmenu">
+                        <div class="submenu-inner">
+                            <li><a href="#progetti" class="nav-link"><span class="num">∀</span> Tutti i progetti</a></li>
+                            <li><a href="#progetto-alfa" class="nav-link"><span class="num">α</span> Progetto Alfa</a></li>
+                            <li><a href="#progetto-beta" class="nav-link"><span class="num">β</span> Progetto Beta</a></li>
+                            <li><a href="#progetto-gamma" class="nav-link"><span class="num">γ</span> Progetto Gamma</a></li>
+                        </div>
+                    </ul>
+                </li>
+
+                <li><a href="#servizi" class="nav-link"><span class="num">03</span> Servizi</a></li>
+                <li><a href="#contatti" class="nav-link"><span class="num">04</span> Contatti</a></li>
+                <li><a href="#arduino" class="nav-link"><span class="num">05</span> Arduino</a></li>
+            </ul>
+        </nav>
+
+        <div class="drawer-footer">
+            Premi ESC o clicca sulla linguetta per chiudere.
+        </div>
+    </aside>
+
+    <!-- CONTENUTO PRINCIPALE HOMEPAGE -->
+    <!-- CONTENUTO PRINCIPALE CON PIÙ VISTE -->
+    <main class="container">
+
+        <!-- PAGINA 1: HOME -->
+        <section id="home" class="page-view is-active">
+            <header class="hero">
+                <span class="badge">Design System 2026</span>
+                <h1>Costruisci <span>esperienze</span> digitali <span>moderne</span>.</h1>
+                <p>Un template minimale con layout Bento Grid, animazioni fluide e navigazione laterale a schermo intero.</p>
+            </header>
+
+            <div class="bento-grid">
+                <article class="bento-card span-2-col span-2-row card-accent">
+                    <div>
+                        <div class="card-icon">✦</div>
+                        <h2>Architettura Modulare</h2>
+                        <p>Ogni blocco si adatta automaticamente a qualsiasi schermo, mantenendo ordine visivo e pulizia tipografica.</p>
+                    </div>
+                    <p style="font-weight: 600; color: var(--accent-primary);">Esplora le funzionalità →</p>
+                </article>
+
+                <article class="bento-card span-2-col">
+                    <h2>Colore Dinamico</h2>
+                    <p>Modifica un solo numero nel CSS (--hue) per ricalcolare tutte le sfumature, i bordi luminosi e gli accenti del sito.</p>
+                </article>
+
+                <article class="bento-card">
+                    <div class="card-icon">⚡</div>
+                    <h2>Zero Librerie</h2>
+                    <p>Codice puro per prestazioni istantanee.</p>
+                </article>
+
+                <article class="bento-card">
+                    <div class="card-icon">◐</div>
+                    <h2>Dark & Light</h2>
+                    <p>Cambio tema fluido nel menu laterale.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PAGINA 2: PROGETTI -->
+        <section id="progetti" class="page-view">
+            <header class="hero">
+                <span class="badge">Portfolio</span>
+                <h1>I miei <span>Progetti.</span></h1>
+                <p>Una selezione di lavori recenti realizzati con tecnologie web moderne.</p>
+            </header>
+
+            <div class="bento-grid">
+                <article class="bento-card span-2-col">
+                    <h2>Progetto Alpha</h2>
+                    <p>Interfaccia web minimalista con focus sulla velocità e sull'accessibilità.</p>
+                </article>
+                <article class="bento-card span-2-col">
+                    <h2>Progetto Beta</h2>
+                    <p>Dashboard interattiva con tema scuro nativo e grafica vettoriale.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PAGINA DETTAGLIO: PROGETTO ALFA -->
+        <section id="progetto-alfa" class="page-view">
+            <header class="hero">
+                <span class="badge">Progetto 01</span>
+                <h1>Progetto <span>Alfa.</span></h1>
+                <p>Interfaccia web minimalista con focus sulla velocità e sull'accessibilità.</p>
+            </header>
+            <div class="bento-grid">
+                <article class="bento-card span-4-col card-accent">
+                    <h2>Panoramica Progetto Alfa</h2>
+                    <p>Qui puoi inserire la descrizione dettagliata, le tecnologie usate o le immagini di questo specifico lavoro.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PAGINA DETTAGLIO: PROGETTO BETA -->
+        <section id="progetto-beta" class="page-view">
+            <header class="hero">
+                <span class="badge">Progetto 02</span>
+                <h1>Progetto <span>Beta.</span></h1>
+                <p>Dashboard interattiva con tema scuro nativo e grafica vettoriale.</p>
+            </header>
+            <div class="bento-grid">
+                <article class="bento-card span-4-col card-accent">
+                    <h2>Panoramica Progetto Beta</h2>
+                    <p>Dettagli tecnici, architettura e risultati ottenuti per il Progetto Beta.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PAGINA DETTAGLIO: PROGETTO GAMMA -->
+        <section id="progetto-gamma" class="page-view">
+            <header class="hero">
+                <span class="badge">Progetto 03</span>
+                <h1>Progetto <span>Gamma.</span></h1>
+                <p>Sistema hardware-software integrato con Arduino UNO R4 WiFi.</p>
+            </header>
+            <div class="bento-grid">
+                <article class="bento-card span-4-col card-accent">
+                    <h2>Panoramica Progetto Gamma</h2>
+                    <p>Spiegazione del prototipo, sensori impiegati e controllo remoto.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PAGINA 3: SERVIZI -->
+        <section id="servizi" class="page-view">
+            <header class="hero">
+                <span class="badge">Competenze</span>
+                <h1>Cosa posso <span>fare per te.</span></h1>
+                <p>Sviluppo frontend su misura, design system e ottimizzazione delle prestazioni.</p>
+            </header>
+
+            <div class="bento-grid">
+                <article class="bento-card span-4-col card-accent">
+                    <h2>Sviluppo Web Completo</h2>
+                    <p>Dalla progettazione grafica su misura alla pubblicazione online su GitHub Pages.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PAGINA 4: CONTATTI -->
+        <section id="contatti" class="page-view">
+            <header class="hero">
+                <span class="badge">Contatti</span>
+                <h1>Iniziamo a <span>collaborare.</span></h1>
+                <p>Scrivimi per informazioni, preventivi o nuove idee.</p>
+            </header>
+
+            <div class="bento-grid">
+                <article class="bento-card span-2-col">
+                    <h2>Email diretta</h2>
+                    <p>nome@tuodominio.it</p>
+                </article>
+                <article class="bento-card span-2-col">
+                    <h2>Social & GitHub</h2>
+                    <p>https://github.com</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PAGINA 5: CONTROLLER ARDUINO -->
+        <section id="arduino" class="page-view">
+            <header class="hero">
+                <span class="badge">Hardware Interface</span>
+                <h1>Controller <span>Arduino.</span></h1>
+                <p>Collega la scheda tramite cavo USB (Web Serial API) e invia comandi direzionali o azioni in tempo reale.</p>
+            </header>
+
+            <div class="bento-grid">
+
+                <!-- CARD 1: CONNESSIONE E STATO (BLUETOOTH O USB) -->
+                <article class="bento-card span-4-col card-accent connection-bar">
+                    <div class="status-group">
+                        <span class="status-dot" id="arduinoStatusDot"></span>
+                        <div>
+                            <h2 id="arduinoStatusTitle" style="margin-bottom: 0;">Disconnesso</h2>
+                            <p id="arduinoStatusDesc">Scegli la modalità wireless (Bluetooth) o cavo USB.</p>
+                        </div>
+                    </div>
+
+                    <div class="connection-controls">
+                        <select id="connectionMode" class="mode-select" aria-label="Modalità di connessione">
+                            <option value="ble">Bluetooth (R4 WiFi)</option>
+                            <option value="serial">Cavo USB (Seriale)</option>
+                        </select>
+                        <button class="btn-primary" id="connectArduinoBtn" type="button">Connetti</button>
+                    </div>
+                </article>
+
+
+                <!-- CARD 2: PULSANTI DIREZIONALI (D-PAD) -->
+                <article class="bento-card span-2-col span-2-row gamepad-card">
+                    <h2>Controlli Direzionali</h2>
+                    <div class="dpad-grid">
+                        <div></div>
+                        <button class="pad-btn" data-cmd="UP" aria-label="Su">▲</button>
+                        <div></div>
+                        <button class="pad-btn" data-cmd="LEFT" aria-label="Sinistra">◀</button>
+                        <div class="dpad-center"></div>
+                        <button class="pad-btn" data-cmd="RIGHT" aria-label="Destra">▶</button>
+                        <div></div>
+                        <button class="pad-btn" data-cmd="DOWN" aria-label="Giù">▼</button>
+                        <div></div>
+                    </div>
+                    <p class="pad-hint">Supporta anche le frecce della tastiera</p>
+                </article>
+
+                <!-- CARD 3: PULSANTI AZIONE A e B -->
+                <article class="bento-card span-2-col span-2-row gamepad-card">
+                    <h2>Pulsanti Azione</h2>
+                    <div class="action-buttons">
+                        <button class="pad-btn action-btn" data-cmd="B">B</button>
+                        <button class="pad-btn action-btn action-btn-primary" data-cmd="A">A</button>
+                    </div>
+                    <p class="pad-hint">Tasti rapidi: A e B sulla tastiera</p>
+                </article>
+
+                <!-- CARD 4: MONITOR SERIALE (LOG) -->
+                <article class="bento-card span-4-col">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+                        <h2 style="margin-bottom: 0;">Monitor Comandi Inviati</h2>
+                        <button class="btn-ghost" id="clearLogBtn" type="button">Pulisci</button>
+                    </div>
+                    <div class="serial-console" id="serialConsole">
+                        <div class="log-line">Pronto. Collega Arduino o premi un tasto per simulare l'invio...</div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

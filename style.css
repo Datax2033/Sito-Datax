@@ -1,0 +1,677 @@
+/* ==========================================================================
+   1. CONFIGURAZIONE COLORI E TEMI (MODIFICA QUI IL COLORE DI BASE)
+   ========================================================================== */
+:root {
+    /* Cambia questo numero (0-360) per cambiare l'intero tema del sito */
+    --hue: 180;
+    --transition-smooth: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    --transition-fast: all 0.25s ease;
+}
+
+/* Tema Scuro: colore principale più luminoso (60%) per risaltare sul nero */
+[data-theme="dark"] {
+    --accent-primary: hsl(var(--hue), 85%, 60%);
+    --accent-soft: hsla(var(--hue), 85%, 60%, 0.15);
+    --accent-glow: hsla(var(--hue), 85%, 60%, 0.35);
+    --bg-body: #0b0d13;
+    --bg-card: rgba(255, 255, 255, 0.03);
+    --bg-card-hover: rgba(255, 255, 255, 0.06);
+    --bg-drawer: rgba(15, 18, 26, 0.96);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --tab-fill: #262936;
+}
+
+/* Tema Chiaro: colore principale più scuro (32%) per avere ottimo contrasto */
+[data-theme="light"] {
+    --accent-primary: hsl(var(--hue), 85%, 32%);
+    --accent-soft: hsla(var(--hue), 85%, 32%, 0.12);
+    --accent-glow: hsla(var(--hue), 85%, 32%, 0.30);
+    --bg-body: #f4f6fb;
+    --bg-card: #ffffff;
+    --bg-card-hover: #f8fafc;
+    --bg-drawer: rgba(255, 255, 255, 0.96);
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: rgba(15, 23, 42, 0.08);
+    --tab-fill: #1e293b;
+}
+
+/* ==========================================================================
+   2. RESET E LAYOUT BASE
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+
+header.hero {
+  margin-bottom: 3.5rem;
+  max-width: 720px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--accent-glow);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+h1 span {
+  background: linear-gradient(135deg, var(--accent-primary), hsl(calc(var(--hue) + 40), 90%, 68%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] h1 span {
+    background: linear-gradient(135deg, var(--accent-primary), hsl(calc(var(--hue) + 40), 90%, 36%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   3. BENTO GRID MODERNA
+   ========================================================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: minmax(190px, auto);
+  gap: 1.25rem;
+}
+
+.bento-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backdrop-filter: blur(12px);
+  transition: var(--transition-fast);
+}
+
+.bento-card:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-4px);
+  border-color: var(--accent-glow);
+}
+
+.span-2-col { grid-column: span 2; }
+.span-2-row { grid-row: span 2; }
+.span-3-col { grid-column: span 3; }
+
+.bento-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.bento-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.card-accent {
+  background: linear-gradient(145deg, var(--accent-soft), var(--bg-card));
+  border-color: var(--accent-glow);
+}
+
+.card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   4. MENU A TENDINA ORIZZONTALE FULL-SCREEN E LINGUETTA
+   ========================================================================== */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-drawer);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  transform: translateX(100%);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem clamp(1.5rem, 6vw, 5rem);
+}
+
+.drawer-overlay.is-open {
+  transform: translateX(0);
+}
+
+/* Stile della linguetta (personalizzabile) */
+.drawer-trigger {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 180px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  outline: none;
+  transition: width 0.25s ease;
+}
+
+.drawer-trigger:hover {
+  width: 50px;
+}
+
+.trigger-curve-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--tab-fill);
+  filter: drop-shadow(-4px 0 12px rgba(0, 0, 0, 0.2));
+  transition: fill 0.3s ease;
+}
+
+.drawer-trigger:hover .trigger-curve-bg {
+  fill: var(--accent-primary);
+}
+
+.trigger-icon {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.drawer-trigger.is-open .trigger-icon {
+  transform: rotate(180deg);
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1.5rem;
+}
+
+.drawer-brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-primary);
+}
+
+.drawer-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.drawer-nav li {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.drawer-overlay.is-open .drawer-nav li {
+  opacity: 1;
+  transform: translateX(0);
+}
+.drawer-overlay.is-open .drawer-nav li:nth-child(1) { transition-delay: 0.15s; }
+.drawer-overlay.is-open .drawer-nav li:nth-child(2) { transition-delay: 0.22s; }
+.drawer-overlay.is-open .drawer-nav li:nth-child(3) { transition-delay: 0.29s; }
+.drawer-overlay.is-open .drawer-nav li:nth-child(4) { transition-delay: 0.36s; }
+
+.drawer-nav a {
+  text-decoration: none;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.drawer-nav a:hover {
+  color: var(--accent-primary);
+  transform: translateX(12px);
+}
+
+.drawer-nav a span.num {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--accent-primary);
+}
+
+.drawer-footer {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .bento-grid { grid-template-columns: repeat(2, 1fr); }
+  .span-3-col { grid-column: span 2; }
+}
+
+@media (max-width: 600px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .span-2-col, .span-3-col, .span-2-row { grid-column: span 1; grid-row: span 1; }
+  .drawer-trigger { width: 36px; height: 150px; }
+}
+
+/* ==========================================================================
+   5. GESTIONE PAGINE INTERNE (SINGLE PAGE)
+   ========================================================================== */
+.page-view {
+    display: none;
+    animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+    .page-view.is-active {
+        display: block;
+    }
+
+.span-4-col {
+    grid-column: span 4;
+}
+
+@media (max-width: 900px) {
+    .span-4-col {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .span-4-col {
+        grid-column: span 1;
+    }
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   6. CONTROLLER ARDUINO & GAMEPAD UI
+   ========================================================================== */
+.connection-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.status-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.status-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    flex-shrink: 0;
+}
+
+    .status-dot.is-connected {
+        background: #22c55e;
+        box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+    }
+
+.btn-primary {
+    padding: 0.75rem 1.5rem;
+    border-radius: 14px;
+    border: none;
+    background: var(--accent-primary);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px var(--accent-glow);
+    }
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    padding: 0.35rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+    .btn-ghost:hover {
+        color: var(--text-main);
+        border-color: var(--accent-primary);
+    }
+
+.gamepad-card {
+    align-items: center;
+    text-align: center;
+}
+
+.dpad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 64px);
+    grid-template-rows: repeat(3, 64px);
+    gap: 0.6rem;
+    margin: 1.5rem 0;
+}
+
+.dpad-center {
+    background: var(--border-color);
+    border-radius: 14px;
+    opacity: 0.4;
+}
+
+.pad-btn {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: var(--bg-card-hover);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-size: 1.25rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    user-select: none;
+    transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+    .pad-btn:hover {
+        border-color: var(--accent-primary);
+        background: var(--accent-soft);
+    }
+
+    .pad-btn:active,
+    .pad-btn.is-pressed {
+        transform: scale(0.92);
+        background: var(--accent-primary);
+        color: #ffffff;
+        border-color: var(--accent-primary);
+    }
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.75rem;
+    margin: 2.5rem 0;
+}
+
+.action-btn {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.action-btn-primary {
+    border-color: var(--accent-glow);
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+}
+
+.pad-hint {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.serial-console {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1rem;
+    height: 130px;
+    overflow-y: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+[data-theme="light"] .serial-console {
+    background: rgba(15, 23, 42, 0.04);
+}
+
+.log-line span.cmd-tag {
+    color: var(--accent-primary);
+    font-weight: 700;
+}
+
+.connection-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.mode-select {
+    padding: 0.72rem 1rem;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+    .mode-select:hover,
+    .mode-select:focus {
+        border-color: var(--accent-primary);
+    }
+
+/* ==========================================================================
+   7. SOTTO-MENU A FISARMONICA NEL DRAWER
+   ========================================================================== */
+.submenu-toggle {
+    background: none;
+    border: none;
+    font-family: inherit;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    color: var(--text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+    .submenu-toggle .toggle-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .submenu-toggle .num {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--accent-primary);
+    }
+
+    .submenu-toggle:hover,
+    .has-submenu.is-expanded .submenu-toggle {
+        color: var(--accent-primary);
+        transform: translateX(12px);
+    }
+
+.submenu-arrow {
+    width: 28px;
+    height: 28px;
+    color: var(--accent-primary);
+    transition: transform 0.35s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.has-submenu.is-expanded .submenu-arrow {
+    transform: rotate(180deg);
+}
+
+/* Contenitore sotto-elenco animato */
+.drawer-submenu {
+    list-style: none;
+    padding-left: 2.75rem;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: 0;
+    transition: grid-template-rows 0.4s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.3s ease, margin-top 0.3s ease;
+}
+
+.has-submenu.is-expanded .drawer-submenu {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 0.75rem;
+}
+
+/* Wrapper unico che comprime l'altezza a 0px quando è chiuso */
+.submenu-inner {
+    overflow: hidden;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.drawer-submenu li {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.drawer-submenu a {
+    font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+    font-weight: 600;
+    color: var(--text-muted);
+    padding: 0.25rem 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+    .drawer-submenu a:hover {
+        color: var(--text-main);
+        transform: translateX(8px);
+    }
