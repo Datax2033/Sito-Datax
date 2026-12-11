@@ -315,6 +315,8 @@ h1 span {
 .drawer-overlay.is-open .drawer-nav li:nth-child(2) { transition-delay: 0.22s; }
 .drawer-overlay.is-open .drawer-nav li:nth-child(3) { transition-delay: 0.29s; }
 .drawer-overlay.is-open .drawer-nav li:nth-child(4) { transition-delay: 0.36s; }
+.drawer-overlay.is-open .drawer-nav li:nth-child(5) { transition-delay: 0.43s; }
+.drawer-overlay.is-open .drawer-nav li:nth-child(6) { transition-delay: 0.50s; }
 
 .drawer-nav a {
   text-decoration: none;
