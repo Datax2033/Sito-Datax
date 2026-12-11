@@ -48,17 +48,18 @@
                     </button>
                     <ul class="drawer-submenu" id="projectsSubmenu">
                         <div class="submenu-inner">
-                            <li><a href="#progetti" class="nav-link"><span class="num">∀</span> Tutti i progetti</a></li>
-                            <li><a href="#progetto-alfa" class="nav-link"><span class="num">α</span> Progetto Alfa</a></li>
-                            <li><a href="#progetto-beta" class="nav-link"><span class="num">β</span> Progetto Beta</a></li>
-                            <li><a href="#progetto-gamma" class="nav-link"><span class="num">γ</span> Progetto Gamma</a></li>
+                        <li><a href="#progetti" class="nav-link"><span class="num">∀</span> Tutti i progetti</a></li>
+                        <li><a href="#progetto-alfa" class="nav-link"><span class="num">α</span> Progetto Alfa</a></li>
+                        <li><a href="#progetto-beta" class="nav-link"><span class="num">β</span> Progetto Beta</a></li>
+                        <li><a href="#progetto-gamma" class="nav-link"><span class="num">γ</span> Progetto Gamma</a></li>
                         </div>
                     </ul>
                 </li>
 
                 <li><a href="#servizi" class="nav-link"><span class="num">03</span> Servizi</a></li>
                 <li><a href="#contatti" class="nav-link"><span class="num">04</span> Contatti</a></li>
-                <li><a href="#arduino" class="nav-link"><span class="num">05</span> Arduino</a></li>
+                <li><a href="#tasks" class="nav-link"><span class="num">05</span> Task Manager</a></li>
+                <li><a href="#arduino" class="nav-link"><span class="num">06</span> Arduino</a></li>
             </ul>
         </nav>
 
@@ -209,7 +210,91 @@
             </div>
         </section>
 
-        <!-- PAGINA 5: CONTROLLER ARDUINO -->
+        <!-- PAGINA 5: Task Manager -->
+        <section id="tasks" class="page-view">
+            <header class="hero">
+                <span class="badge">Workspace &amp; Produttività</span>
+                <h1>Gestione <span>Progetti &amp; Task.</span></h1>
+                <p>Organizza farm di Minecraft Create, repository software, dipendenze, risorse e milestone in un unico spazio.</p>
+            </header>
+
+            <!-- Barra Strumenti Principale -->
+            <div class="bento-card tm-toolbar">
+                <div class="tm-toolbar-left">
+                    <div class="tm-view-tabs" role="tablist">
+                        <button class="tm-tab is-active" data-view="list">☰ Lista</button>
+                        <button class="tm-tab" data-view="kanban">◫ Kanban</button>
+                        <button class="tm-tab" data-view="gantt">▤ Timeline</button>
+                        <button class="tm-tab" data-view="table">⊞ Tabella</button>
+                    </div>
+                </div>
+
+                <div class="tm-toolbar-right">
+                    <input type="text" id="tmSearchInput" class="tm-input" placeholder="Filtra per titolo o #tag...">
+                    <select id="tmPriorityFilter" class="mode-select">
+                        <option value="all">Tutte le priorità</option>
+                        <option value="urgent">🔴 Urgente</option>
+                        <option value="high">🟠 Alta</option>
+                        <option value="medium">🔵 Media</option>
+                        <option value="low">⚪ Bassa</option>
+                    </select>
+                    <button class="btn-ghost" id="tmTemplatesBtn" title="Usa un modello">📋 Modelli</button>
+                    <button class="btn-ghost" id="tmAutomationsBtn" title="Regole If-Then">⚡ Automazioni</button>
+                    <button class="btn-primary" id="tmNewTaskBtn">+ Nuovo Task</button>
+                </div>
+            </div>
+
+            <!-- Layout Principale: Gerarchia + Area di Lavoro -->
+            <div class="tm-workspace">
+                <!-- Sidebar Gerarchia (Spazi > Progetti > Liste) -->
+                <aside class="bento-card tm-sidebar">
+                    <div class="tm-sidebar-header">
+                        <h3>Spazi &amp; Liste</h3>
+                        <button class="btn-ghost" id="tmAddSpaceBtn" title="Nuovo Spazio">+ Spazio</button>
+                    </div>
+                    <div id="tmHierarchyTree" class="tm-tree"></div>
+
+                    <!-- Riepilogo Obiettivi (Goals) -->
+                    <div class="tm-goals-box">
+                        <div class="tm-goals-header">
+                            <span>Avanzamento Lista</span>
+                            <strong id="tmProgressPercent">0%</strong>
+                        </div>
+                        <div class="tm-progress-track">
+                            <div id="tmProgressBar" class="tm-progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="tm-goals-meta">
+                            <span id="tmTaskCountMeta">0/0 completati</span>
+                            <span id="tmMilestoneMeta">★ 0 Milestone</span>
+                        </div>
+                    </div>
+
+                    <!-- Backup / Export JSON -->
+                    <div class="tm-backup-actions">
+                        <button class="btn-ghost" id="tmExportBtn">Esporta JSON</button>
+                        <label class="btn-ghost" style="cursor:pointer;">
+                            Importa <input type="file" id="tmImportInput" accept=".json" hidden>
+                        </label>
+                    </div>
+                </aside>
+
+                <!-- Area Contenuto Dinamico (Lista / Kanban / Gantt / Tabella) -->
+                <main class="bento-card tm-main-panel">
+                    <div class="tm-context-header">
+                        <div>
+                            <span id="tmBreadcrumb" class="tm-breadcrumb">Tutti gli spazi</span>
+                            <h2 id="tmCurrentTitle">Tutte le attività</h2>
+                        </div>
+                        <button class="btn-ghost" id="tmAiDecomposeBtn">✨ Scomponi Idea (Smart)</button>
+                    </div>
+
+                    <div id="tmViewContainer" class="tm-view-container"></div>
+                </main>
+            </div>
+        </section>
+
+
+        <!-- PAGINA 6: CONTROLLER ARDUINO -->
         <section id="arduino" class="page-view">
             <header class="hero">
                 <span class="badge">Hardware Interface</span>
@@ -285,5 +370,18 @@
 
 
     <script src="script.js"></script>
+
+    <!-- PRIMA DI </body>: MODALE DETTAGLIO TASK / MODALE EXTRA -->
+    <div id="tmModalOverlay" class="tm-modal-overlay" aria-hidden="true">
+        <div class="bento-card tm-modal">
+            <div class="tm-modal-header">
+                <h2 id="tmModalTitle">Dettagli Task</h2>
+                <button class="btn-ghost" id="tmCloseModalBtn">✕ Chiudi</button>
+            </div>
+            <div id="tmModalBody" class="tm-modal-body"></div>
+        </div>
+    </div>
+
+
 </body>
 </html>
